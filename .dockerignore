@@ -6,3 +6,4 @@
 !gradle/**
 !src/
 !src/**
+node_modules/
