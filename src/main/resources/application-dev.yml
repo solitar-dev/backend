@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/solitar
+    username: solitar
+    password: solitar
+  exposed:
+    generate-ddl: false
+    show-sql: true
+---
+spring:
+  config:
+    activate:
+      on-profile: "dev & reset-db & !prod"
+  flyway:
+    clean-disabled: false

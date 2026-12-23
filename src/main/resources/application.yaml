@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: backend
+  messages:
+    basename: ValidationMessages
+  main:
+    banner-mode: off
+server:
+  port: 8080
