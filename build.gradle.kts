@@ -45,6 +45,9 @@ dependencies {
     implementation("org.springframework.security:spring-security-crypto")
     implementation("org.bouncycastle:bcprov-jdk18on:1.87")
 
+    // QoL
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")
 
