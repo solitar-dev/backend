@@ -75,6 +75,10 @@ exposed {
     }
 }
 
+springBoot {
+    buildInfo()
+}
+
 spotless {
     encoding("UTF-8")
 
