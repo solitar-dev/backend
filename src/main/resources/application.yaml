@@ -1,6 +1,12 @@
 spring:
   application:
     name: backend
+  data:
+    redis:
+      connect-timeout: 1s
+      timeout: 1s
+      repositories:
+        enabled: false
   messages:
     basename: ValidationMessages
   main:

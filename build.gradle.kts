@@ -40,6 +40,7 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.6.2")
     implementation("org.springframework.boot:spring-boot-starter-flyway")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
 
     implementation("org.sqids:sqids-kotlin:0.1.1")
     implementation("org.springframework.security:spring-security-crypto")

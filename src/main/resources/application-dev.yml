@@ -1,4 +1,7 @@
 spring:
+  data:
+    redis:
+      url: redis://127.0.0.1:6379
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/solitar
