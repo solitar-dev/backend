@@ -32,4 +32,10 @@ data class CreateUrlResponse(val originalUrl: String, val shortCode: String)
 
 data class ForwardUrlRequest(val shortCode: String, val password: String?)
 
+class ForwardPasswordRequest(password: String?) {
+    @field:CodePointLength(min = PasswordConstants.MIN_LENGTH, message = "{TOO_SHORT}")
+    @field:CodePointLength(max = PasswordConstants.MAX_LENGTH, message = "{TOO_LONG}")
+    val password = password?.takeUnless { it.isEmpty() }
+}
+
 data class ForwardUrlResponse(val originalUrl: String)

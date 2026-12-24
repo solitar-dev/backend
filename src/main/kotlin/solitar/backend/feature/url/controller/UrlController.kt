@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController
 import solitar.backend.common.constants.UrlConstants
 import solitar.backend.feature.url.dto.CreateUrlRequest
 import solitar.backend.feature.url.dto.CreateUrlResponse
+import solitar.backend.feature.url.dto.ForwardPasswordRequest
 import solitar.backend.feature.url.dto.ForwardUrlRequest
 import solitar.backend.feature.url.dto.ForwardUrlResponse
 import solitar.backend.feature.url.service.UrlCreationService
@@ -40,4 +41,16 @@ class UrlController(
         ResponseEntity.ok()
             .cacheControl(CacheControl.noStore())
             .body(forwarding.forward(ForwardUrlRequest(shortCode, null)))
+
+    @PostMapping("/forward/{shortCode}")
+    fun forwardWithPassword(
+        @PathVariable("shortCode")
+        @NotBlank(message = "{REQUIRED}")
+        @CodePointLength(max = UrlConstants.SHORT_CODE_MAX_LENGTH, message = "{TOO_LONG}")
+        shortCode: String,
+        @Valid @RequestBody input: ForwardPasswordRequest,
+    ): ResponseEntity<ForwardUrlResponse> =
+        ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(forwarding.forward(ForwardUrlRequest(shortCode, input.password)))
 }

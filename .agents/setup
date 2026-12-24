@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SUDO=""
+if [ "$(id -u)" -ne 0 ]; then
+  SUDO="sudo -n"
+fi
+
+echo "== JDK 25 =="
+if command -v java > /dev/null 2>&1 && java -version 2>&1 | grep -q 'version "25'; then
+  echo "JDK 25 already installed"
+else
+  $SUDO apt-get update -qq
+  $SUDO apt-get install -y -qq openjdk-25-jdk-headless
+fi
+java -version 2>&1 | head -1
